@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator Campus technical guide</title>
+    <meta name="description" content="A concise guide to how Calculator Campus researches, tests, publishes, and embeds practical online calculators.">
+    <meta name="author" content="Calculator Campus">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://nmajor.github.io/calculator-campus-docs/">
+    <link rel="icon" href="https://www.calculatorcampus.com/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Calculator Campus">
+    <meta property="og:title" content="Calculator Campus technical guide">
+    <meta property="og:description" content="How Calculator Campus researches, tests, publishes, and embeds practical online calculators.">
+    <meta property="og:url" content="https://nmajor.github.io/calculator-campus-docs/">
+    <meta property="og:image" content="https://www.calculatorcampus.com/brand/assets/open-graph.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#214e8a">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Calculator Campus technical guide",
+        "description": "A concise guide to how Calculator Campus researches, tests, publishes, and embeds practical online calculators.",
+        "url": "https://nmajor.github.io/calculator-campus-docs/",
+        "datePublished": "2026-08-24",
+        "dateModified": "2026-08-24",
+        "about": {
+          "@type": "Organization",
+          "@id": "https://www.calculatorcampus.com/#organization",
+          "name": "Calculator Campus",
+          "url": "https://www.calculatorcampus.com/"
+        },
+        "publisher": {
+          "@id": "https://www.calculatorcampus.com/#organization"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="https://www.calculatorcampus.com/" aria-label="Calculator Campus home">
+          <svg class="brand-mark" viewBox="0 0 32 32" role="img" aria-label="Calculator Campus">
+            <rect width="32" height="32" rx="7" fill="#1d1d1f"></rect>
+            <rect x="3" y="3" width="11" height="11" rx="2.5" fill="#0071e3"></rect>
+            <rect x="18" y="3" width="11" height="11" rx="2.5" fill="#30d158"></rect>
+            <rect x="3" y="18" width="11" height="11" rx="2.5" fill="#ffd60a"></rect>
+            <rect x="18" y="18" width="11" height="11" rx="2.5" fill="#bf5af2"></rect>
+          </svg>
+          <span>Calculator Campus</span>
+        </a>
+        <nav aria-label="Page">
+          <a href="#workflow">Workflow</a>
+          <a href="#embed">Embed</a>
+          <a href="#examples">Examples</a>
+          <a class="nav-action" href="https://www.calculatorcampus.com/calculators">Open calculators</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div>
+            <p class="eyebrow">Technical guide</p>
+            <h1>How Calculator Campus calculators are researched, tested, and shared</h1>
+            <p class="lede">Calculator Campus is a public catalog of practical online calculators that pairs each tool with formulas, assumptions, worked examples, and named sources.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://www.calculatorcampus.com/calculators">Browse the catalog</a>
+              <a class="button button-secondary" href="https://www.calculatorcampus.com/methodology">Read the methodology</a>
+            </div>
+          </div>
+          <aside class="scope-note" aria-labelledby="scope-heading">
+            <h2 id="scope-heading">What this page is</h2>
+            <p>This is maintained public documentation for the Calculator Campus workflow and hosted embed system.</p>
+            <p>It does not publish the Calculator Campus application source or make an open-source licensing claim.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="shell content-shell">
+        <aside class="section-nav" aria-label="On this page">
+          <p>On this page</p>
+          <a href="#workflow">Publishing workflow</a>
+          <a href="#definition">Calculator definition</a>
+          <a href="#embed">Hosted embeds</a>
+          <a href="#accessibility">Accessibility</a>
+          <a href="#examples">Published examples</a>
+          <a href="#stack">Verified stack</a>
+        </aside>
+
+        <article class="article">
+          <section id="workflow">
+            <p class="eyebrow">From question to release</p>
+            <h2>Publishing workflow</h2>
+            <p>AI assists research and drafting, but it does not replace verification or editorial responsibility. Each published calculator follows an evidence-to-engine path.</p>
+            <ol class="workflow-list">
+              <li>
+                <span class="step">01</span>
+                <div><h3>Define the user job</h3><p>Search intent, real questions, and competing interfaces are reviewed to identify the smallest useful calculator—not a brainstormed collection of fields.</p></div>
+              </li>
+              <li>
+                <span class="step">02</span>
+                <div><h3>Establish the formula</h3><p>Formulae, coefficients, units, thresholds, and edge cases are traced to primary or expert sources. Unsupported rules are left out.</p></div>
+              </li>
+              <li>
+                <span class="step">03</span>
+                <div><h3>Write the contract</h3><p>The calculator definition locks inputs, unit choices, modes, outputs, examples, validation, source references, and executable test vectors before implementation.</p></div>
+              </li>
+              <li>
+                <span class="step">04</span>
+                <div><h3>Build a deterministic engine</h3><p>The same engine that powers the live result is run against source-traced vectors. Calculator prose and worked examples are checked against that implementation.</p></div>
+              </li>
+              <li>
+                <span class="step">05</span>
+                <div><h3>Verify the rendered page</h3><p>Formula results, sources, internal links, structured data, HTML, accessibility behavior, and the hosted widget are checked before release.</p></div>
+              </li>
+              <li>
+                <span class="step">06</span>
+                <div><h3>Review and monitor</h3><p>Nick Major is the editor of record unless a page names another reviewer. Published pages retain their references and update date so corrections can be traced.</p></div>
+              </li>
+            </ol>
+            <p class="source-line">The public editorial standard is described on the <a href="https://www.calculatorcampus.com/methodology">Calculator Campus methodology page</a>.</p>
+          </section>
+
+          <section id="definition">
+            <p class="eyebrow">Reusable structure</p>
+            <h2>What a calculator definition controls</h2>
+            <p>The interface is generated from a structured definition so calculators share dependable behavior without forcing every problem into the same set of fields.</p>
+            <dl class="definition-list">
+              <div><dt>Inputs and modes</dt><dd>Essential fields, optional disclosures, linked variables, repeatable rows, and mode-specific visibility.</dd></div>
+              <div><dt>Units</dt><dd>Allowed units, conversion behavior, compact labels, and plain-language field help.</dd></div>
+              <div><dt>Outputs</dt><dd>Primary answers, supporting values, calculation details, and sourced threshold interpretations when the topic has them.</dd></div>
+              <div><dt>Examples</dt><dd>No more than three focused scenarios per visible mode, with complete values that can prefill the calculator.</dd></div>
+              <div><dt>Verification</dt><dd>Source-traced test vectors, boundary cases, validation rules, and expected output tolerances.</dd></div>
+              <div><dt>Trust surfaces</dt><dd>Named references, author data, update dates, citation formats, and content that stays consistent with the engine.</dd></div>
+            </dl>
+          </section>
+
+          <section id="embed">
+            <p class="eyebrow">Hosted widgets</p>
+            <h2>Embedding a calculator</h2>
+            <p>Each eligible calculator has an <strong>Embed</strong> action that generates the supported code. The responsive loader is the recommended option because it adjusts the hosted iframe height as the calculator changes.</p>
+            <ol>
+              <li>Open the calculator and choose <strong>Embed</strong>.</li>
+              <li>Preview the standard 420-pixel or compact 320-pixel width.</li>
+              <li>Copy the responsive loader, fixed-height iframe, or direct-link option.</li>
+              <li>Paste the generated code where the calculator should appear.</li>
+            </ol>
+            <div class="code-block">
+              <p class="code-label">Responsive loader example</p>
+              <pre><code>&lt;div
+  data-calculatorcampus-widget="water-hardness-calculator"
+  data-title="Water Hardness Calculator"
+&gt;&lt;/div&gt;
+&lt;script async
+  src="https://www.calculatorcampus.com/embed.js"&gt;
+&lt;/script&gt;</code></pre>
+            </div>
+            <p>The calculator remains hosted by Calculator Campus, so formula, content, and accessibility updates reach existing embeds. The loader uses a descriptive iframe title and validates the message origin, source window, and calculator slug before applying resize messages. A fixed-height sandboxed iframe remains available for publishers whose platform removes scripts.</p>
+            <p>Attribution inside the hosted widget links to the full calculator with <code>rel="nofollow"</code>. A separate source link outside the widget is optional and never required to use the calculator.</p>
+            <p><a href="https://www.calculatorcampus.com/calculators/water-hardness-calculator/embed">Open the Water Hardness Calculator embed builder</a>.</p>
+          </section>
+
+          <section id="accessibility">
+            <p class="eyebrow">Usable by default</p>
+            <h2>Accessibility and portable behavior</h2>
+            <ul class="check-list">
+              <li>Every form control has an accessible name and keyboard-visible focus.</li>
+              <li>Validation is associated with the relevant control, and meaningful result changes use a live region.</li>
+              <li>Widgets stay single-column, use a system font, and fit a 320-pixel-wide host without horizontal page scrolling.</li>
+              <li>Optional calculator sections use progressively enhanced native disclosure behavior.</li>
+              <li>Important states use text in addition to color, including sourced threshold classifications.</li>
+            </ul>
+          </section>
+
+          <section id="examples">
+            <p class="eyebrow">Published examples</p>
+            <h2>See the pattern in live calculators</h2>
+            <div class="example-list">
+              <a href="https://www.calculatorcampus.com/calculators/water-hardness-calculator">
+                <span><strong>Water Hardness Calculator</strong><small>Solve linked calcium, magnesium, and hardness values with unit conversion and sourced classifications.</small></span><span aria-hidden="true">→</span>
+              </a>
+              <a href="https://www.calculatorcampus.com/calculators/speed-calculator">
+                <span><strong>Speed Calculator</strong><small>Enter any two of speed, distance, and time; the third value is filled using independently selected units.</small></span><span aria-hidden="true">→</span>
+              </a>
+              <a href="https://www.calculatorcampus.com/calculators/topsoil-calculator">
+                <span><strong>Topsoil Calculator</strong><small>Estimate order volume from project dimensions and depth, with clear assumptions for settling and weight.</small></span><span aria-hidden="true">→</span>
+              </a>
+              <a href="https://www.calculatorcampus.com/calculators/gpa-calculator">
+                <span><strong>GPA Calculator</strong><small>Compute a credit-weighted GPA and inspect the quality points behind the result.</small></span><span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+
+          <section id="stack">
+            <p class="eyebrow">Implementation note</p>
+            <h2>Verified production stack</h2>
+            <p>The main Calculator Campus site is a server-rendered <strong>Hono</strong> application deployed on <strong>Cloudflare Workers</strong>. Its component layer uses <strong>Tailwind CSS 4</strong> and <strong>FlyonUI 2</strong>. Calculator behavior is implemented as deterministic JavaScript engines backed by structured registry artifacts and executable test vectors.</p>
+            <p>This documentation page is intentionally smaller: semantic HTML and a local stylesheet published through GitHub Pages, with no analytics, forms, runtime JavaScript, or third-party font dependency.</p>
+          </section>
+
+          <section class="closing">
+            <h2>Official project references</h2>
+            <ul>
+              <li><a href="https://www.calculatorcampus.com/about">About Calculator Campus</a></li>
+              <li><a href="https://www.calculatorcampus.com/methodology">Editorial methodology</a></li>
+              <li><a href="https://www.calculatorcampus.com/calculators">Calculator catalog</a></li>
+              <li><a href="https://www.calculatorcampus.com/brand">Brand resources</a></li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <p><strong>Calculator Campus</strong><br><span>Practical calculators. Clear methods.</span></p>
+        <p>Maintained as a public technical reference. <a href="https://www.calculatorcampus.com/">Visit the official site</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>
